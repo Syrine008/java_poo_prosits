@@ -36,7 +36,7 @@ public class ZooManagement {
         Zoo myZoo = new Zoo();
         myZoo.name ="myZoo";
         myZoo.city="Ariana";
-        myZoo.nbrCages=25;
+
 
         Animal chat = new Animal("Felidae","mimi",4,true);
         Zoo myZoo2 = new Zoo("myZoo2","Sfax",23);
@@ -51,5 +51,34 @@ public class ZooManagement {
         System.out.println(lion.toString()) ;
         System.out.println(eagle) ;
 
+        for (int i=0 ; i<30 ; i++){
+            Animal a = new Animal("family", "animal " + i, 2,true);
+            boolean result = myZoo2.addAnimal(a);
+            System.out.println("Adding animal "+i +":"+result);
+
+        }
+
+        myZoo2.displayAnimals();
+
+        Zoo myZoo3 = new Zoo("myZoo3","Sfax",23);
+        myZoo3.addAnimal(eagle);
+        myZoo3.addAnimal(elephant);
+        myZoo3.displayAnimals();
+        System.out.println(myZoo3.searchAnimal(elephant));
+        System.out.println(myZoo3.searchAnimal(eagle));
+
+        Animal eagle2 = new Animal("Birds","Sky",3,false);
+        System.out.println(myZoo3.searchAnimal(eagle2));
+
+        myZoo3.removeAnimal(eagle);
+        myZoo3.displayAnimals();
+
+
+        System.out.println("Zoo2 full ? " + myZoo2.isZooFull());
+        System.out.println("Zoo3 full ? " + myZoo3.isZooFull());
+
+        Zoo bigger = Zoo.comparerZoo(myZoo2, myZoo3);
+
+        System.out.println("Zoo with more animals: " + bigger.name);
     }
 }
