@@ -1,3 +1,8 @@
+package tn.esprit.gestionzoo.main;
+
+import tn.esprit.gestionzoo.entities.Animal;
+import tn.esprit.gestionzoo.entities.Zoo;
+
 import java.util.Scanner;
 public class ZooManagement {
     int nbrCages;
@@ -27,15 +32,9 @@ public class ZooManagement {
 
         sc.close();
 
-        Animal lion = new Animal();
-        lion.name = "Simba";
-        lion.family = "Felidae";
-        lion.age=4;
-        lion.isMammal= true;
+        Animal lion = new Animal("Felidae", "Simba", 4, true);
 
-        Zoo myZoo = new Zoo();
-        myZoo.name ="myZoo";
-        myZoo.city="Ariana";
+        Zoo myZoo = new Zoo(firstZoo.zooName, "Ariana",firstZoo.nbrCages);
 
 
         Animal chat = new Animal("Felidae","mimi",4,true);
@@ -79,6 +78,6 @@ public class ZooManagement {
 
         Zoo bigger = Zoo.comparerZoo(myZoo2, myZoo3);
 
-        System.out.println("Zoo with more animals: " + bigger.name);
+        System.out.println("tn.esprit.gestionzoo.entities.Zoo with more animals: " + bigger.getName());
     }
 }

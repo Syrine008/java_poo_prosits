@@ -1,19 +1,45 @@
+package tn.esprit.gestionzoo.entities;
+
 public class Zoo {
 
-    Animal [] animals;
-    String name;
-    String city;
-    final int nbrCages;
+    private Animal [] animals;
+    private String name;
+    private String city;
+    private final int nbrCages;
     private static final int MAX_ANIMALS = 25;
-    int animalCount = 0;
+    private int animalCount = 0;
+
+
+    public void setName(String n){
+        if (n == null || n.trim().isEmpty()) {
+            throw new IllegalArgumentException("tn.esprit.gestionzoo.entities.Zoo name cannot be empty!");
+        }
+        this.name=n;
+    }
+    public void setCity(String c){
+        this.city=c;
+    }
+    public Animal[] getAnimals() {
+        return animals;
+    }
+    public int getAnimalCount (){
+        return this.animalCount;
+    }
+    public String getName(){
+        return this.name;
+    }
+    public String getCity(){
+        return this.city;
+    }
 
     public Zoo () {
         this.nbrCages = 20;
+        this.animals = new Animal[MAX_ANIMALS];
     }
 
     public Zoo (String n, String c,int nbr) {
 
-        this.name=n;
+        setName(n);
         this.city=c;
 
         if (nbr>MAX_ANIMALS){
@@ -36,19 +62,19 @@ public class Zoo {
 
     @Override
     public String toString(){
-        return "Zoo {" + "name = " + name + ", " + "city = " + city + ", "+ "Cages = " + nbrCages +"}";
+        return "tn.esprit.gestionzoo.entities.Zoo {" + "name = " + name + ", " + "city = " + city + ", "+ "Cages = " + nbrCages +"}";
 
     }
+
 
     public boolean addAnimal(Animal animal){
         if (animal == null){
             return false;
         }
-        if (animalCount >= animals.length){
-            return false;
-        }
+        if (isZooFull()) return false;
+
         for (int i=0;i<animalCount;i++){
-            if (animals[i].name.equalsIgnoreCase(animal.name)){
+            if (animals[i].getName().equalsIgnoreCase(animal.getName())){
                 return false;
             }
         }
@@ -73,7 +99,7 @@ public class Zoo {
 
     public int searchAnimal (Animal animal){
         for (int i=0;i<animalCount;i++){
-            if (animals[i].name.equals(animal.name)) {
+            if (animals[i].getName().equals(animal.getName())) {
                 return i;
             }
 
