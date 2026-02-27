@@ -8,7 +8,9 @@ public class Zoo {
     private final int nbrCages;
     private static final int MAX_ANIMALS = 25;
     private int animalCount = 0;
-
+    private Aquatic [] aquaticAnimals = new Aquatic[MAX_ANIMAL_AQUATIC];
+    private static final int MAX_ANIMAL_AQUATIC = 10;
+    private int aquaticCount = 0;
 
     public void setName(String n){
         if (n == null || n.trim().isEmpty()) {
@@ -136,5 +138,61 @@ public class Zoo {
                 return z2;
             }
         }
+
+    public void addAquaticAnimal(Aquatic aquatic) {
+
+        if (aquatic == null) {
+            System.out.println("Cannot add null aquatic animal.");
+        }
+
+        if (aquaticCount >= aquaticAnimals.length) {
+            System.out.println("Aquatic animals list is full (max 10).");
+        }
+
+        aquaticAnimals[aquaticCount] = aquatic;
+        aquaticCount++;
+
+        System.out.println("Aquatic animal added: " + aquatic.getName());
+    }
+
+    public void swimAllAquatics(){
+        if (aquaticCount == 0){
+            System.out.println("No aquatic animals");
+        }
+        for (int i=0; i< aquaticCount; i++){
+            aquaticAnimals[i].swim();
+        }
+    }
+
+    public float maxPenguinSwimmingDepth(){
+        float maxDepth = 0;
+        for (int i=0; i<aquaticCount; i++){
+            if (aquaticAnimals[i] instanceof Penguin){
+                Penguin p = (Penguin) aquaticAnimals[i];
+
+                if (p.getSwimmingDepth()> maxDepth){
+                    maxDepth = p.getSwimmingDepth();
+
+                }
+            }
+        }
+        return maxDepth;
+    }
+
+    public void displayNumberOfAquaticByType(){
+        int nb_peng = 0;
+        int nb_dolp = 0;
+        for (int i = 0 ; i<aquaticCount ; i++){
+            if (aquaticAnimals[i] instanceof Penguin){
+                nb_peng++;
+            }
+            else if (aquaticAnimals[i] instanceof Dolphin){
+                nb_dolp++;
+            }
+        }
+        System.out.println("Number of Penguins: " + nb_peng);
+        System.out.println("Number of Dolphins: " + nb_dolp);
+    }
+
     }
 

@@ -79,18 +79,19 @@ public class ZooManagement {
 
         System.out.println("tn.esprit.gestionzoo.entities.Zoo with more animals: " + bigger.getName());
 
-        Aquatic a2 = new Aquatic("Fish", "Nemo", 2, false, "sea");
         Terrestrial t2 = new Terrestrial("Felines", "Simba", 4, true, 4);
         Dolphin d2 = new Dolphin("Cetaceans", "Flipper", 6, true, "ocean", 35.5f);
         Penguin p2 = new Penguin("Birds", "Pingu", 3, false, "ice", 50.0f);
 
-        System.out.println(a2) ;
         System.out.println(t2) ;
         System.out.println(d2) ;
         System.out.println(p2) ;
 
-        a2.swim();
         d2.swim();
         p2.swim();
+
+        myZoo.addAquaticAnimal(d2);
+        myZoo.addAquaticAnimal(p2);
+        myZoo.swimAllAquatics();
     }
 }

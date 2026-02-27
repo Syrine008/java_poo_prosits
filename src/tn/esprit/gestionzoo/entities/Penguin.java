@@ -12,8 +12,15 @@ public class Penguin extends Aquatic{
         super();
     }
 
+    public float getSwimmingDepth() {
+        return swimmingDepth;
+    }
     @Override
     public String toString() {
         return super.toString() + ", Penguin{swimmingDepth='" + swimmingDepth + "'}";
+    }
+    @Override
+    public void swim() {
+        System.out.println("This penguin is swimming.");
     }
 }
