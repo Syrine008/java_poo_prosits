@@ -1,4 +1,6 @@
 package tn.esprit.gestionzoo.entities;
+import tn.esprit.gestionzoo.exceptions.ZooFullException;
+import tn.esprit.gestionzoo.exceptions.InvalidAgeException;
 
 public class Zoo {
 
@@ -69,21 +71,26 @@ public class Zoo {
     }
 
 
-    public boolean addAnimal(Animal animal){
+    public void addAnimal(Animal animal) throws ZooFullException,InvalidAgeException{
         if (animal == null){
-            return false;
+            throw new IllegalArgumentException("Animal cannot be null");
         }
-        if (isZooFull()) return false;
+
+        if (animal.getAge() < 0) {
+            throw new InvalidAgeException();
+        }
+        if (isZooFull()) {
+            throw new ZooFullException();
+        }
 
         for (int i=0;i<animalCount;i++){
             if (animals[i].getName().equalsIgnoreCase(animal.getName())){
-                return false;
+                throw new IllegalArgumentException("Animal already exists in the zoo");
             }
         }
 
         animals[animalCount] = animal;
         animalCount++;
-        return true;
 
     }
 
